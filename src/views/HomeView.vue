@@ -36,12 +36,15 @@ const selectPokemon = async (pokemon) =>{
 
 <template>
   <main>
-    <div class="container">
+    <div class="container-fluid px-3 px-lg-4">
 
       <div class="row">
         <div class="col-sm-12 col-md-6 col-lg-3 mt-4">
           <CardPokemonSelected
+          :key="pokemonSelected?.name || 'empty'"
           :name="pokemonSelected?.name"
+          :number="pokemonSelected?.id"
+          :types="pokemonSelected?.types"
           :xp="pokemonSelected?.base_experience"
           :height="pokemonSelected?.height"
           :weight="pokemonSelected?.weight"
@@ -62,15 +65,17 @@ const selectPokemon = async (pokemon) =>{
                 <input 
                 v-model="searchPokemonField"
                 type="text" 
-                class="form-control" 
+                class="form-control search-input" 
                 id="searchPokemonField" 
-                placeholder="Pesquisar Pokémons">
+                placeholder="Pesquisar Pokémons...">
                 
               </div>
 
               <ListPokemons 
               v-for="pokemon in pokemonsFiltered" 
-              :key="pokemon.name" :name="pokemon.name"
+              :key="pokemon.name" 
+              :name="pokemon.name"
+              :number="pokemon.url.split('/')[6]"
               :urlBasePng="urlBasePng + pokemon.url.split('/')[6] + '.png'" 
               @click="selectPokemon(pokemon)"
               />
@@ -84,8 +89,24 @@ const selectPokemon = async (pokemon) =>{
 
 <style scoped>
 .cardList{
-  max-height: 470px;
-  overflow-y: scroll;
+  max-height: calc(100vh - 165px);
+  overflow-y: auto;
   overflow-x: hidden;
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  background-color: var(--bg-card);
+}
+
+.search-input{
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  padding: 0.65rem 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input:focus{
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.15)
 }
 </style>
