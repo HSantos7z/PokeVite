@@ -1,38 +1,26 @@
-# pokevite
+# PokéVite
 
-This template should help get you started developing with Vue 3 in Vite.
+Pokédex web responsiva desenvolvida com **Vue 3**, **Vite**, **Bootstrap 5** e **PokéAPI**.
 
-## Recommended IDE Setup
+Projeto de estudo acompanhando um curso na Udemy (codando junto ao professor) e depois personalizado e reestilizado com auxilio de IA para fixar os conceitos.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+##  Funcionalidades
+- Listagem de Pokémons com número formatado, nome e sprite
+- Pesquisa em tempo real por nome
+- Card de detalhes com tipos, XP base, altura (m), peso (kg) e animação suave
+- Página **Sobre** com tecnologias utilizadas e links para contato
+- Layout responsivo (desktop e mobile) com tema inspirado em Pokébola
 
-## Recommended Browser Setup
+##  Tecnologias
+- Vue 3 (Composition API)
+- Vue Router
+- Vite
+- Bootstrap 5
+- CSS3
+- PokéAPI
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
+##  Como rodar localmente
+```bash
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
-```
-
-### Compile and Minify for Production
-
-```sh
-npm run build
 ```
